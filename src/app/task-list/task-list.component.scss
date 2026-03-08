@@ -1,0 +1,288 @@
+// imports
+@use '../core/core-styles/variables.scss' as *;
+// imports
+
+.task-list {
+  padding: 2rem;
+  padding-bottom: 8rem !important;
+
+  .list-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .container {
+    width: 100%;
+    display: inline-block;
+    vertical-align: top;
+    height: 100%;
+    background-color: #fff;
+    padding: 1rem;
+    box-shadow: 0px 2px 4px 0px #00000014;
+    border-radius: 8px;
+    &__head {
+      border-bottom: 1px solid #e0e0e0;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      h2 {
+        font-weight: 700;
+        font-size: 14px;
+        text-transform: uppercase;
+        margin: 0;
+      }
+      span {
+        width: 30px;
+        height: 24px;
+        background-color: #e0e0e0;
+        font-size: 10.3px;
+        color: #212121;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 12px;
+        font-weight: 700;
+      }
+    }
+  }
+
+  .list {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    .header {
+      &__status {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+
+        span {
+          font-size: 10.7px !important;
+          padding: 0.25rem 0.5rem;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          border-radius: 4px;
+          text-transform: uppercase;
+          font-weight: 700;
+          line-height: 1;
+
+          &.high {
+            color: $red;
+            background: #ffebee;
+          }
+          &.medium {
+            color: $orange;
+            background: #fff3e0;
+          }
+          &.low {
+            color: $green;
+            background: #fff3e0;
+          }
+        }
+
+        mat-icon {
+          cursor: pointer;
+        }
+      }
+
+      h3 {
+        margin: 0 !important;
+        font-size: 13.6px;
+        font-weight: 700;
+      }
+    }
+    .task-details {
+      display: flex;
+      flex-direction: column;
+      span {
+        color: #757575;
+      }
+      .due-date {
+        margin-top: 1rem;
+        margin-bottom: 0.5rem;
+        font-size: 11px;
+        mat-icon {
+          font-size: 11px;
+          width: 11px;
+          height: 11px;
+          margin-inline-end: 0.25rem;
+        }
+      }
+    }
+    .overdue {
+      background-color: $warning-color !important;
+      position: relative;
+      overflow: hidden;
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        inset-inline-start: 0;
+        background-color: $red;
+        width: 4px;
+        height: 100%;
+      }
+    }
+    .task-footer {
+      display: flex;
+      gap: 0.5rem;
+      padding-block: 1rem;
+      margin-top: 1rem;
+      margin-inline: 1rem;
+      border-top: 1px solid #e0e0e0;
+      .avatar {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        color: #fff;
+        font-weight: bold;
+        font-size: 10px;
+        background-color: $primary-color;
+      }
+    }
+  }
+
+  .list-item {
+    border-bottom: solid 1px #ccc;
+    box-sizing: border-box;
+    cursor: move;
+    background: white;
+    color: black;
+  }
+
+  .list-item:last-child {
+    border: none;
+  }
+}
+
+/* Highlight the list item that is being dragged. */
+.cdk-drag-preview {
+  border-radius: 16px;
+  box-shadow:
+    0 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0 8px 10px 1px rgba(0, 0, 0, 0.14),
+    0 3px 14px 2px rgba(0, 0, 0, 0.12);
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow: hidden;
+
+  .header {
+    &__status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+
+      span {
+        font-size: 10.7px !important;
+        padding: 0.25rem 0.5rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 4px;
+        text-transform: uppercase;
+        font-weight: 700;
+        line-height: 1;
+
+        &.high {
+          color: $red;
+          background: #ffebee;
+        }
+        &.medium {
+          color: $orange;
+          background: #fff3e0;
+        }
+        &.low {
+          color: $green;
+          background: #fff3e0;
+        }
+      }
+    }
+
+    h3 {
+      margin: 0 !important;
+      font-size: 13.6px;
+      font-weight: 700;
+    }
+  }
+  .task-details {
+    display: flex;
+    flex-direction: column;
+    span {
+      color: #757575;
+    }
+    .due-date {
+      margin-top: 1rem;
+      margin-bottom: 0.5rem;
+      font-size: 11px;
+      mat-icon {
+        font-size: 11px;
+        width: 11px;
+        height: 11px;
+        margin-inline-end: 0.25rem;
+      }
+    }
+  }
+  .overdue {
+    background-color: $warning-color !important;
+    position: relative;
+    overflow: hidden;
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      inset-inline-start: 0;
+      background-color: $red;
+      width: 4px;
+      height: 100%;
+    }
+  }
+  .task-footer {
+    display: flex;
+    gap: 0.5rem;
+    padding-block: 1rem;
+    margin-top: 1rem;
+    margin-inline: 1rem;
+    border-top: 1px solid #e0e0e0;
+    .avatar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: bold;
+      font-size: 10px;
+      background-color: $primary-color;
+    }
+  }
+}
+
+/* Animate items as they're being sorted. */
+.cdk-drop-list-dragging .cdk-drag {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* Animate an item that has been dropped. */
+.cdk-drag-animating {
+  transition: transform 300ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.cdk-drag-placeholder {
+  opacity: 0;
+}

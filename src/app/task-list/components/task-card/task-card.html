@@ -1,0 +1,39 @@
+<div class="card">
+  <mat-card-header class="header">
+    <mat-card-title>
+      <div class="header__status">
+        <span [class]="task().priority">{{ task().priority }}</span>
+        <mat-icon matButton [matMenuTriggerFor]="menu"> more_vert </mat-icon>
+        <mat-menu #menu="matMenu">
+          <button mat-menu-item (click)="edit()">Edit</button>
+          <button mat-menu-item (click)="delete()">Delete</button>
+        </mat-menu>
+      </div>
+      <h3>{{ task().title }}</h3>
+    </mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content class="task-details">
+    <!-- desc -->
+    <span>{{ task().description }}</span>
+    <span class="due-date">
+      @if (isCompletedCard()) {
+        <mat-icon> check_small </mat-icon>
+        {{ task().dueDate | completedDate }}
+      } @else if ((task().dueDate | isOverdue: true) == 'overDue') {
+        <mat-icon> warning </mat-icon>
+        {{ task().dueDate | isOverdue }}
+      } @else {
+        <mat-icon> today </mat-icon>
+        {{ task().dueDate | isOverdue }}
+      }
+    </span>
+    <!-- type -->
+    <span>{{ task().tags[0] }}</span>
+  </mat-card-content>
+
+  <mat-card-footer class="task-footer">
+    <span class="avatar">{{ task().assignee.avatar }}</span>
+    <span>{{ task().assignee.name }}</span>
+  </mat-card-footer>
+</div>

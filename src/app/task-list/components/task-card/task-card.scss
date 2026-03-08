@@ -1,0 +1,101 @@
+// imports
+@use '../../../core/core-styles/variables.scss' as *;
+// imports
+
+.card {
+  .header {
+    &__status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+
+      span {
+        font-size: 10.7px !important;
+        padding: 0.25rem 0.5rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 4px;
+        text-transform: uppercase;
+        font-weight: 700;
+        line-height: 1;
+
+        &.high {
+          color: $red;
+          background: #ffebee;
+        }
+        &.medium {
+          color: $orange;
+          background: #fff3e0;
+        }
+        &.low {
+          color: $green;
+          background: #fff3e0;
+        }
+      }
+
+      mat-icon {
+        cursor: pointer;
+      }
+    }
+
+    h3 {
+      margin: 0 !important;
+      font-size: 13.6px;
+      font-weight: 700;
+    }
+  }
+  .task-details {
+    display: flex;
+    flex-direction: column;
+    span {
+      color: #757575;
+    }
+    .due-date {
+      margin-top: 1rem;
+      margin-bottom: 0.5rem;
+      font-size: 11px;
+      mat-icon {
+        font-size: 11px;
+        width: 11px;
+        height: 11px;
+        margin-inline-end: 0.25rem;
+      }
+    }
+  }
+  .overdue {
+    background-color: $warning-color !important;
+    position: relative;
+    overflow: hidden;
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      inset-inline-start: 0;
+      background-color: $red;
+      width: 4px;
+      height: 100%;
+    }
+  }
+  .task-footer {
+    display: flex;
+    gap: 0.5rem;
+    padding-block: 1rem;
+    margin-top: 1rem;
+    margin-inline: 1rem;
+    border-top: 1px solid #e0e0e0;
+    .avatar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: bold;
+      font-size: 10px;
+      background-color: $primary-color;
+    }
+  }
+}

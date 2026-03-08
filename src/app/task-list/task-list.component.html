@@ -1,0 +1,114 @@
+<section class="task-list">
+  <app-progress-section [statistics]="statistics()"></app-progress-section>
+
+  <app-list-header
+    [filters]="filters()"
+    (selectedFilterEmitter)="updateSelectedFilter($event)"
+    (addTask)="addTask()"
+  ></app-list-header>
+
+  @if (!isLoading()) {
+    <div cdkDropListGroup class="list-group">
+      <!-- ToDo tasks -->
+      @if (selectedFilter() == TasksFilterEnum.ALL || selectedFilter() == TasksFilterEnum.TODO) {
+        <div class="container">
+          <div class="container__head">
+            <h2>To do</h2>
+            <span>
+              {{ todoTasks().length }}
+            </span>
+          </div>
+
+          <div
+            cdkDropList
+            class="list"
+            #todoList="cdkDropList"
+            [cdkDropListData]="todoTasks()"
+            (cdkDropListDropped)="drop($event)"
+          >
+            @for (toDoTask of todoTasks(); track $index) {
+              <mat-card
+                appearance="outlined"
+                cdkDrag
+                [class.overdue]="(toDoTask.dueDate | isOverdue: true) == 'overDue'"
+              >
+                <app-task-card
+                  [isCompletedCard]="false"
+                  [task]="toDoTask"
+                  (editTask)="editTask($event)"
+                  (deleteTask)="deleteTask($event, $index)"
+                ></app-task-card>
+              </mat-card>
+            }
+          </div>
+        </div>
+      }
+      <!-- ToDo tasks -->
+
+      <!-- Inprogress tasks -->
+
+      @if (
+        selectedFilter() == TasksFilterEnum.ALL || selectedFilter() == TasksFilterEnum.IN_PROGRESS
+      ) {
+        <div class="container">
+          <div class="container__head">
+            <h2>In Progress</h2>
+            <span>
+              {{ inProgressTasks().length }}
+            </span>
+          </div>
+
+          <div
+            cdkDropList
+            class="list"
+            #inProgressList="cdkDropList"
+            [cdkDropListData]="inProgressTasks()"
+            (cdkDropListDropped)="drop($event)"
+          >
+            @for (inProgressTask of inProgressTasks(); track inProgressTask.id) {
+              <mat-card
+                appearance="outlined"
+                cdkDrag
+                [class.overdue]="(inProgressTask.dueDate | isOverdue: true) == 'overDue'"
+              >
+                <app-task-card [isCompletedCard]="false" [task]="inProgressTask"></app-task-card>
+              </mat-card>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- Inprogress tasks -->
+
+      <!-- Completed tasks -->
+      @if (selectedFilter() == TasksFilterEnum.ALL || selectedFilter() == TasksFilterEnum.DONE) {
+        <div class="container">
+          <div class="container__head">
+            <h2>Done</h2>
+            <span>
+              {{ completedTasks().length }}
+            </span>
+          </div>
+
+          <div
+            cdkDropList
+            class="list"
+            #doneList="cdkDropList"
+            [cdkDropListData]="completedTasks()"
+            (cdkDropListDropped)="drop($event)"
+          >
+            @for (completedTask of completedTasks(); track completedTask.id) {
+              <mat-card appearance="outlined" cdkDrag>
+                <app-task-card [isCompletedCard]="true" [task]="completedTask"></app-task-card>
+              </mat-card>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- Inprogress tasks -->
+    </div>
+  } @else {
+    <!-- Loader -->
+  }
+</section>

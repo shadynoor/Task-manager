@@ -1,0 +1,27 @@
+.sub-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background-color: #fff;
+  box-shadow: 0px 2px 4px 0px #00000014;
+  border-radius: 8px;
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    button {
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      color: #000000 !important;
+      padding: 0.2rem 1.5rem !important;
+
+      white-space: nowrap;
+      &.add-task-button {
+        background-color: #1976d2 !important;
+        color: #fff !important;
+        width: 100% !important;
+      }
+    }
+  }
+}

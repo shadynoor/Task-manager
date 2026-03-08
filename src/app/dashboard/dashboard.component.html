@@ -1,0 +1,53 @@
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav
+    #drawer
+    class="sidenav"
+    fixedInViewport
+    [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
+    [mode]="(isHandset$ | async) ? 'over' : 'side'"
+    [opened]="(isHandset$ | async) === false"
+  >
+    <div class="nav-items">
+      @for (item of navItems; track $index) {
+        <div class="nav-item" [class.active]="$index == 0">
+          <mat-icon>{{ item.icon }}</mat-icon>
+          <span>{{ item.title }}</span>
+        </div>
+      }
+      <div class="new-task">
+        <button class="add-task-button" mat-button>+ New task</button>
+      </div>
+    </div>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="content">
+    <mat-toolbar color="primary">
+      <div class="nav">
+        <div class="nav__title">
+          <span>
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 32 32"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect width="32" height="32" rx="8" fill="#1976D2" />
+              <path d="M11.5 19.72H20.5V10.72H11.5V19.72Z" fill="white" />
+            </svg>
+          </span>
+          <h3>Task Manager</h3>
+        </div>
+        <div class="search">
+          <input type="text" placeholder="🔍 Search tasks..." />
+        </div>
+        <div class="actions">
+          <span> 🔔 </span>
+          <span class="avatar"> JD </span>
+        </div>
+      </div>
+    </mat-toolbar>
+
+    <app-task-list></app-task-list>
+  </mat-sidenav-content>
+</mat-sidenav-container>

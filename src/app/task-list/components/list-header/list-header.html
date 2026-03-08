@@ -1,0 +1,22 @@
+<div class="sub-header">
+  <!-- filter -->
+  <mat-chip-set aria-label="Fish selection">
+    @for (filter of filters(); track $index) {
+      <mat-chip
+        class="selected-chip"
+        [class.selected-chip]="selectedFilter() == filter"
+        (click)="updateFilter(filter)"
+        >{{ filter }}</mat-chip
+      >
+    }
+  </mat-chip-set>
+  <!-- filter -->
+
+  <!-- Add task button -->
+  <div class="sub-header__actions">
+    <button mat-button>Priority ▾</button>
+
+    <button class="add-task-button" mat-button (click)="addTaskEmitter()">+ New task</button>
+  </div>
+  <!-- Add task button -->
+</div>

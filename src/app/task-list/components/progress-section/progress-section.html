@@ -1,0 +1,15 @@
+<section class="statistic-grid">
+  @for (statistic of statistics(); track $index) {
+    <div class="statistic-grid__card">
+      <span class="statistic-grid__card-title">{{ statistic.icon + ' ' + statistic.title }}</span>
+      <span class="statistic-grid__card-number">{{ statistic.value }}</span>
+      <span class="statistic-grid__card-state" [class]="statistic.changeType">
+        @if (statistic.change == '0') {
+          {{ statistic.changeLabel }}
+        } @else {
+          {{ statistic.change + ' ' + statistic.changeLabel }}
+        }
+      </span>
+    </div>
+  }
+</section>
